@@ -1,15 +1,14 @@
 {
-  "name": "seguimiento_de_jugadores",
+  "name": "league-engine",
   "version": "1.0.0",
-  "description": "App para torneos",
+  "description": "League Engine: amateur football league manager (tournaments, fixtures, standings, cards and suspensions)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "server": "nodemon server.js",
     "client": "npm start --prefix client",
     "clientinstall": "npm install --prefix client",
-    "dev": "concurrently \"npm run client\" \"npm run server\"",
-    "render-postbuild": "NPM_CONFIG_PRODUCTION=false npm install --prefix client && npm run build --prefix client"
+    "dev": "concurrently \"npm run client\" \"npm run server\""
   },
   "author": "",
   "license": "ISC",

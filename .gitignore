@@ -28,3 +28,6 @@ dist
 
 # Prettier config
 .prettierrc
+
+# Client production build
+client/build

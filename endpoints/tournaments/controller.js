@@ -2,6 +2,7 @@ const { pick, isEmpty } = require('lodash');
 const { errorHandler } = require('../helpers.js');
 const { Tournament, Team, User, Player } = require('../models.js');
 const mongoose = require('mongoose');
+const { DIRECT_QUALIFIER_ID } = require('../constants.js');
 
 const tourneyOptions = [
     {
@@ -89,7 +90,7 @@ module.exports = {
                                     { _id: null, name: 'Desconocido', players: [], mocked: true },
                                 ];
                             }
-                            if (match.teams.length === 1 && match.teams.some((x) => x._id.toString() === '65012bf767e463f4f47fe668')) {
+                            if (match.teams.length === 1 && match.teams.some((x) => x._id.toString() === DIRECT_QUALIFIER_ID)) {
                                 match.teams.unshift({ _id: null, name: 'Desconocido', players: [], mocked: true });
                             }
                             return match;

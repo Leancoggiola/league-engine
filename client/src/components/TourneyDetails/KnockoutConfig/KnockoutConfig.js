@@ -1,5 +1,6 @@
 import { cloneDeep, isEmpty, last, shuffle } from 'lodash';
 import { useEffect, useState } from 'react';
+import { DIRECT_QUALIFIER_ID } from '../../../utils/constants';
 import ConfettiExplosion from 'react-confetti-explosion';
 import { useDispatch, useSelector } from 'react-redux';
 // Components
@@ -136,7 +137,7 @@ const Calendario = ({ tourney, setTourneyData, getScore, handlePdf }) => {
                         teams: [
                             isManual ? MOCKED_TEAM : teamsToSort[0],
                             {
-                                _id: '65012bf767e463f4f47fe668',
+                                _id: DIRECT_QUALIFIER_ID,
                                 name: 'Clasificado directo',
                             },
                         ],
@@ -294,7 +295,7 @@ const Calendario = ({ tourney, setTourneyData, getScore, handlePdf }) => {
             if (i === random || i + 1 === random) {
                 teams.push(isManual ? MOCKED_TEAM : teamList.find((x) => x._id === winners[random]));
                 teams.push({
-                    _id: '65012bf767e463f4f47fe668',
+                    _id: DIRECT_QUALIFIER_ID,
                     name: 'Clasificado directo',
                 });
                 skip = true;
@@ -332,7 +333,7 @@ const Calendario = ({ tourney, setTourneyData, getScore, handlePdf }) => {
             week: match.week,
             matchOrder: match.matchOrder,
             teams: stage.teams.filter((t) => !stage.matchs.flatMap((x) => x.teams.map((y) => y._id)).includes(t._id)),
-            hasDirect: match.teams.some((x) => x._id === '65012bf767e463f4f47fe668'),
+            hasDirect: match.teams.some((x) => x._id === DIRECT_QUALIFIER_ID),
         });
         mocked ? setTeamSelectModal(true) : setDeleteModalTeams(true);
     };
@@ -341,12 +342,12 @@ const Calendario = ({ tourney, setTourneyData, getScore, handlePdf }) => {
         tourney.knockout.forEach((k) => {
             if (k.name === configTeamsModal.groupId) {
                 const index = k.matchs.findIndex((x) => x.week === configTeamsModal.week && x.matchOrder === configTeamsModal.matchOrder);
-                const hasDirect = k.matchs[index].teams.some((x) => x._id === '65012bf767e463f4f47fe668');
+                const hasDirect = k.matchs[index].teams.some((x) => x._id === DIRECT_QUALIFIER_ID);
                 k.matchs[index].teams = [
                     MOCKED_TEAM,
                     hasDirect
                         ? {
-                              _id: '65012bf767e463f4f47fe668',
+                              _id: DIRECT_QUALIFIER_ID,
                               name: 'Clasificado directo',
                           }
                         : MOCKED_TEAM,
@@ -365,9 +366,9 @@ const Calendario = ({ tourney, setTourneyData, getScore, handlePdf }) => {
         tourney.knockout.forEach((k) => {
             if (k.name === configTeamsModal.groupId) {
                 const index = k.matchs.findIndex((x) => x.week === configTeamsModal.week && x.matchOrder === configTeamsModal.matchOrder);
-                const hasDirect = k.matchs[index].teams.some((x) => x._id === '65012bf767e463f4f47fe668');
+                const hasDirect = k.matchs[index].teams.some((x) => x._id === DIRECT_QUALIFIER_ID);
                 k.matchs[index].teams = newTeams;
-                k.matchs[index].winner = hasDirect ? newTeams.find((x) => x._id !== '65012bf767e463f4f47fe668')._id : null;
+                k.matchs[index].winner = hasDirect ? newTeams.find((x) => x._id !== DIRECT_QUALIFIER_ID)._id : null;
             }
         });
         setTourneyData(cloneDeep(tourney));

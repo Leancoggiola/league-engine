@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { DIRECT_QUALIFIER_ID } from '../../utils/constants';
 import { capitalize } from 'lodash';
 // Components
 import Button from '../../commonComponents/Button';
@@ -25,7 +26,7 @@ const ManualTeamSelection = (props) => {
     useEffect(() => {
         setTeams([
             { _id: null, name: null },
-            { _id: hasDirect ? '65012bf767e463f4f47fe668' : null, name: hasDirect ? 'Clasificado directo' : null },
+            { _id: hasDirect ? DIRECT_QUALIFIER_ID : null, name: hasDirect ? 'Clasificado directo' : null },
         ]);
     }, [show]);
 

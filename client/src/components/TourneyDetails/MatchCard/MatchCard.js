@@ -1,5 +1,6 @@
 import { capitalize } from 'lodash';
 import { useEffect, useState } from 'react';
+import { DIRECT_QUALIFIER_ID } from '../../../utils/constants';
 // Components
 import { actionIcExitToApp, actionIcHome, actionIcLaunch, actionIcPrint, navigationIcClose } from '../../../assets/icons';
 import DatePicker from '../../../commonComponents/DatePicker';
@@ -13,7 +14,7 @@ const MatchCard = (props) => {
     const { group, match, goToMatchDetails, getScore, updateMatchDate, tourneyDate, disableBtn, generateMatchPdf, isFinished, configMocked } = props;
 
     const [date, setDate] = useState(match?.date ? new Date(match.date) : null);
-    const classificated = match.teams.some((x) => x._id === '65012bf767e463f4f47fe668');
+    const classificated = match.teams.some((x) => x._id === DIRECT_QUALIFIER_ID);
     const mocked = match.teams.some((x) => x.mocked === true);
 
     const handleDateChange = (e) => {
